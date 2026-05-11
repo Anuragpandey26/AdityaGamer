@@ -11,6 +11,7 @@ import Footer from './components/Footer'
 import CursorGlow from './components/CursorGlow'
 import ParticleBackground from './components/ParticleBackground'
 import Loader from './components/Loader'
+import ScrollHUD from './components/ScrollHUD'
 import './App.css'
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
 
   return (
     <div className="app">
+      <ScrollHUD />
       <CursorGlow />
       <ParticleBackground />
       <Navbar />

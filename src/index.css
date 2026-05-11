@@ -6,38 +6,37 @@
 }
 
 :root {
-  /* Core colors */
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #0f0f1a;
-  --bg-card: #12121f;
-  --bg-card-hover: #1a1a2e;
+  /* Core colors - Gamer Palette */
+  --bg-primary: #050508;
+  --bg-secondary: #0a0a0f;
+  --bg-card: #0d0d14;
+  --bg-card-hover: #14141f;
   
   /* Neon accent colors */
+  --neon-green: #39ff14;
+  --neon-cyan: #00f2ff;
+  --neon-purple: #bc00ff;
   --neon-blue: #00d4ff;
-  --neon-purple: #a855f7;
-  --neon-green: #00ff88;
-  --neon-pink: #ff006e;
-  --neon-cyan: #22d3ee;
   
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #00d4ff, #a855f7);
-  --gradient-secondary: linear-gradient(135deg, #a855f7, #00ff88);
-  --gradient-accent: linear-gradient(135deg, #00d4ff, #00ff88);
-  --gradient-hero: linear-gradient(180deg, rgba(10,10,15,0) 0%, rgba(10,10,15,1) 100%);
+  --gradient-primary: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  --gradient-secondary: linear-gradient(135deg, var(--neon-purple), var(--neon-green));
+  --gradient-accent: linear-gradient(135deg, var(--neon-cyan), var(--neon-green));
+  --gradient-hero: linear-gradient(180deg, rgba(5,5,8,0) 0%, rgba(5,5,8,1) 100%);
   
   /* Text */
-  --text-primary: #e8e8f0;
-  --text-secondary: #8888aa;
-  --text-muted: #555577;
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b0;
+  --text-muted: #666680;
   
   /* Glow */
-  --glow-blue: 0 0 20px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
-  --glow-purple: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 40px rgba(168, 85, 247, 0.1);
-  --glow-green: 0 0 20px rgba(0, 255, 136, 0.3), 0 0 40px rgba(0, 255, 136, 0.1);
+  --glow-green: 0 0 15px rgba(57, 255, 20, 0.4), 0 0 30px rgba(57, 255, 20, 0.1);
+  --glow-cyan: 0 0 15px rgba(0, 242, 255, 0.4), 0 0 30px rgba(0, 242, 255, 0.1);
+  --glow-purple: 0 0 15px rgba(188, 0, 255, 0.4), 0 0 30px rgba(188, 0, 255, 0.1);
   
   /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --border-glow: rgba(0, 212, 255, 0.2);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-glow: rgba(0, 242, 255, 0.2);
   
   /* Fonts */
   --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -55,10 +54,26 @@
   --transition-spring: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* CRT Scanline Effect */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+  z-index: 9999;
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: var(--neon-blue) var(--bg-primary);
+  scrollbar-color: var(--neon-cyan) var(--bg-primary);
 }
 
 body {

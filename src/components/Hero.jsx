@@ -31,6 +31,7 @@ const Hero = () => {
 
   return (
     <section className="hero" id="hero">
+      <div className="hero__background" style={{ backgroundImage: 'url("/images/hero-bg.png")' }} />
       <div className="hero__grid-overlay" />
       
       <div className="hero__content container">
@@ -47,30 +48,33 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
           >
             <FaGamepad className="hero__greeting-icon" />
-            <span>Hello, I'm</span>
+            <span className="hero__status-badge">SYSTEM: ONLINE</span>
           </motion.p>
 
-          <motion.h1 
-            className="hero__name"
+          <motion.div 
+            className="hero__glitch-container"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
           >
-            Aditya
-            <br />
-            <span className="hero__name-highlight">Chaki</span>
-            <span className="hero__name-dot">.</span>
-          </motion.h1>
+            <h1 className="hero__name" data-text="Aditya Chaki">
+              Aditya
+              <br />
+              <span className="hero__name-highlight">Chaki</span>
+              <span className="hero__name-dot">_</span>
+            </h1>
+          </motion.div>
 
           <motion.div 
-            className="hero__title-wrapper"
+            className="hero__title-wrapper glitch"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.8 }}
+            data-text={typedText}
           >
             <span className="hero__title">
               {typedText}
-              <span className="hero__cursor">|</span>
+              <span className="hero__cursor">_</span>
             </span>
           </motion.div>
 
@@ -80,29 +84,35 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.1 }}
           >
-            Building scalable multiplayer games and immersive gameplay
+            <span className="hero__tagline-prefix">{">>"}</span> Building scalable multiplayer games and immersive gameplay
             experiences with Unity
           </motion.p>
 
           <motion.div 
-            className="hero__stats"
+            className="hero__hud-stats"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.3 }}
           >
-            <div className="hero__stat">
-              <span className="hero__stat-number">50+</span>
-              <span className="hero__stat-label">Games Built</span>
+            <div className="hero__hud-panel">
+              <div className="hero__stat">
+                <span className="hero__stat-label">GAMES_BUILT</span>
+                <span className="hero__stat-number">50+</span>
+              </div>
+              <div className="hero__stat-divider" />
+              <div className="hero__stat">
+                <span className="hero__stat-label">EXP_YEARS</span>
+                <span className="hero__stat-number">02+</span>
+              </div>
+              <div className="hero__stat-divider" />
+              <div className="hero__stat">
+                <span className="hero__stat-label">PLATFORMS</span>
+                <span className="hero__stat-number">03</span>
+              </div>
             </div>
-            <div className="hero__stat-divider" />
-            <div className="hero__stat">
-              <span className="hero__stat-number">2+</span>
-              <span className="hero__stat-label">Years Exp</span>
-            </div>
-            <div className="hero__stat-divider" />
-            <div className="hero__stat">
-              <span className="hero__stat-number">3</span>
-              <span className="hero__stat-label">Platforms</span>
+            <div className="hero__system-status">
+              <div className="hero__status-line"><span>CPU:</span> <div className="hero__status-bar"><div className="hero__status-fill" style={{ width: '85%' }}></div></div></div>
+              <div className="hero__status-line"><span>MEM:</span> <div className="hero__status-bar"><div className="hero__status-fill" style={{ width: '42%' }}></div></div></div>
             </div>
           </motion.div>
 
@@ -113,12 +123,16 @@ const Hero = () => {
             transition={{ duration: 0.6, delay: 1.5 }}
           >
             <button className="hero__btn hero__btn--primary" onClick={scrollToProjects}>
+              <span className="hero__btn-bracket">[</span>
               <span>View Projects</span>
               <HiArrowDown />
+              <span className="hero__btn-bracket">]</span>
             </button>
             <a href="/Aditya updated resume 2026.pdf" className="hero__btn hero__btn--secondary" download="Aditya_Chaki_Resume.pdf">
+              <span className="hero__btn-bracket">[</span>
               <HiDownload />
               <span>Download Resume</span>
+              <span className="hero__btn-bracket">]</span>
             </a>
             <button className="hero__btn hero__btn--ghost" onClick={scrollToContact}>
               <HiMail />
@@ -133,12 +147,14 @@ const Hero = () => {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.8 }}
         >
-          <div className="hero__orb">
-            <div className="hero__orb-ring hero__orb-ring--1" />
-            <div className="hero__orb-ring hero__orb-ring--2" />
-            <div className="hero__orb-ring hero__orb-ring--3" />
-            <div className="hero__orb-core">
+          <div className="hero__power-core">
+            <div className="hero__core-ring hero__core-ring--1" />
+            <div className="hero__core-ring hero__core-ring--2" />
+            <div className="hero__core-ring hero__core-ring--3" />
+            <div className="hero__core-hex" />
+            <div className="hero__core-center">
               <FaGamepad />
+              <div className="hero__core-glow" />
             </div>
           </div>
         </motion.div>

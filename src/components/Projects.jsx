@@ -1,26 +1,28 @@
 import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { HiExternalLink, HiStar, HiCode } from 'react-icons/hi'
+import { HiExternalLink, HiStar, HiArrowDown, HiCode } from 'react-icons/hi'
 import { FaSteam, FaGooglePlay, FaGlobe } from 'react-icons/fa'
 import './Projects.css'
 
 const projects = [
   {
     title: 'AurealOne Platform',
-    description: 'A live gaming platform hosting 50+ WebGL multiplayer games with crypto-based matchmaking. Supports both multiplayer and single-player modes with seamless browser gameplay.',
-    tags: ['Unity', 'WebGL', 'Photon Fusion', 'Multiplayer', 'Crypto'],
+    image: '/images/project-1.png',
+    description: 'A live gaming platform hosting 50+ WebGL multiplayer games with crypto-based matchmaking. Supports both multiplayer and single-player modes.',
+    tags: ['Unity', 'WebGL', 'Photon Fusion', 'Multiplayer'],
     link: 'https://aurealone.com/',
     linkLabel: 'Visit Platform',
     linkIcon: <FaGlobe />,
     featured: true,
-    color: 'blue',
+    color: 'cyan',
     stats: { games: '50+', players: 'Live', mode: 'Multi/Solo' },
   },
   {
     title: 'Beyond Sleep',
-    description: 'A horror survival game inspired by the Russian Sleep Experiment. Features immersive story mode, meta systems, and atmospheric gameplay. Released on Google Play Store.',
-    tags: ['Unity', 'C#', 'Mobile', 'Horror', 'Story Mode'],
+    image: '/images/project-2.png',
+    description: 'A horror survival game inspired by the Russian Sleep Experiment. Features immersive story mode, meta systems, and atmospheric gameplay.',
+    tags: ['Unity', 'C#', 'Mobile', 'Horror', 'Story'],
     link: 'https://play.google.com/store',
     linkLabel: 'Play Store',
     linkIcon: <FaGooglePlay />,
@@ -30,19 +32,21 @@ const projects = [
   },
   {
     title: 'INVERTA',
-    description: 'A 3D puzzle game featuring anti-gravity mechanics where each level introduces unique traps, enemies, and mind-bending spatial challenges. Released on Steam.',
-    tags: ['Unity', '3D', 'Puzzle', 'Steam', 'Anti-Gravity'],
+    image: '/images/project-1.png',
+    description: 'A 3D puzzle game featuring anti-gravity mechanics where each level introduces unique traps and mind-bending spatial challenges.',
+    tags: ['Unity', '3D', 'Puzzle', 'Steam', 'Physics'],
     link: 'https://store.steampowered.com/app/3550930/INVERTA/',
     linkLabel: 'View on Steam',
     linkIcon: <FaSteam />,
     featured: false,
     color: 'green',
-    stats: { platform: 'Steam', type: '3D Puzzle', mechanic: 'Anti-Gravity' },
+    stats: { platform: 'Steam', type: '3D Puzzle', mechanic: 'Gravity' },
   },
   {
     title: 'Multiplayer Orb Click',
-    description: 'A multiplayer orb-clicking game built with Photon Fusion, focusing on robust rejoin systems and real-time multiplayer synchronization mechanics.',
-    tags: ['Unity', 'Photon Fusion', 'Multiplayer', 'Rejoin System'],
+    image: '/images/project-2.png',
+    description: 'A multiplayer orb-clicking game built with Photon Fusion, focusing on robust rejoin systems and real-time synchronization.',
+    tags: ['Unity', 'Photon Fusion', 'Multiplayer', 'Sync'],
     link: null,
     linkLabel: null,
     linkIcon: null,
@@ -86,60 +90,67 @@ const ProjectCard = ({ project, index }) => {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6, delay: index * 0.15 }}
     >
-      {project.featured && (
-        <div className="project-card__badge">
-          <HiStar />
-          Featured
-        </div>
-      )}
-
-      <div className="project-card__glow" />
-      
-      <div className="project-card__header">
-        <HiCode className="project-card__icon" />
-        {project.link && (
-          <a 
-            href={project.link} 
-            className="project-card__ext-link" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            aria-label={`Visit ${project.title}`}
-          >
-            <HiExternalLink />
-          </a>
+      <div className="project-card__visual">
+        <img src={project.image} alt={project.title} className="project-card__image" />
+        <div className="project-card__image-overlay" />
+        <div className="project-card__corner project-card__corner--tl" />
+        <div className="project-card__corner project-card__corner--tr" />
+        
+        {project.featured && (
+          <div className="project-card__badge">
+            <HiStar />
+            <span>MISSION: CRITICAL</span>
+          </div>
         )}
       </div>
 
-      <h3 className="project-card__title">{project.title}</h3>
-      <p className="project-card__description">{project.description}</p>
+      <div className="project-card__content">
+        <div className="project-card__header">
+          <div className="project-card__id">MISSION_ID: 0{index + 1}</div>
+          {project.link && (
+            <a 
+              href={project.link} 
+              className="project-card__ext-link" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              <HiExternalLink />
+            </a>
+          )}
+        </div>
 
-      <div className="project-card__stats">
-        {Object.entries(project.stats).map(([key, value]) => (
-          <div key={key} className="project-card__stat">
-            <span className="project-card__stat-value">{value}</span>
-            <span className="project-card__stat-key">{key}</span>
-          </div>
-        ))}
+        <h3 className="project-card__title">{project.title}</h3>
+        <p className="project-card__description">{project.description}</p>
+
+        <div className="project-card__stats">
+          {Object.entries(project.stats).map(([key, value]) => (
+            <div key={key} className="project-card__stat">
+              <span className="project-card__stat-label">{key}</span>
+              <span className="project-card__stat-value">{value}</span>
+            </div>
+          ))}
+        </div>
+
+        <div className="project-card__tags">
+          {project.tags.map((tag, i) => (
+            <span key={i} className="project-card__tag">[{tag}]</span>
+          ))}
+        </div>
+
+        {project.link && (
+          <a 
+            href={project.link} 
+            className="project-card__btn" 
+            target="_blank" 
+            rel="noopener noreferrer"
+          >
+            <span>LAUNCH_GAME</span>
+            <HiArrowDown style={{ transform: 'rotate(-135deg)' }} />
+          </a>
+        )}
       </div>
-
-      <div className="project-card__tags">
-        {project.tags.map((tag, i) => (
-          <span key={i} className="project-card__tag">{tag}</span>
-        ))}
-      </div>
-
-      {project.link && (
-        <a 
-          href={project.link} 
-          className="project-card__link" 
-          target="_blank" 
-          rel="noopener noreferrer"
-        >
-          {project.linkIcon}
-          <span>{project.linkLabel}</span>
-          <HiExternalLink />
-        </a>
-      )}
+      
+      <div className="project-card__scanline" />
     </motion.div>
   )
 }

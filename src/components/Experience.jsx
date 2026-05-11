@@ -73,47 +73,62 @@ const Experience = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
+          className="experience__header"
         >
-          <p className="section-label">Experience</p>
-          <h2 className="section-title">Where I've Worked</h2>
+          <p className="section-label">Timeline</p>
+          <h2 className="section-title">Quest Log</h2>
+          <div className="experience__subtitle">COMPLETED_CAMPAIGNS: {experiences.length}</div>
         </motion.div>
 
         <div className="experience__timeline">
-          <div className="experience__timeline-line" />
+          <div className="experience__line" />
           
           {experiences.map((exp, index) => (
             <motion.div
               key={index}
-              className={`experience__card experience__card--${exp.color}`}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
+              className={`experience__quest experience__quest--${exp.color}`}
+              initial={{ opacity: 0, x: -30 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.2 + index * 0.15 }}
+              transition={{ duration: 0.6, delay: 0.2 + index * 0.1 }}
             >
-              <div className="experience__card-dot" />
-              
-              <div className="experience__card-content">
-                <div className="experience__card-header">
-                  <div>
-                    <h3 className="experience__company">{exp.company}</h3>
-                    <p className="experience__role">
-                      <HiBriefcase />
-                      {exp.role}
-                    </p>
+              <div className="experience__quest-marker">
+                <div className="experience__quest-icon"><HiBriefcase /></div>
+                <div className="experience__quest-status">COMPLETED</div>
+              </div>
+
+              <div className="experience__quest-card">
+                <div className="experience__quest-header">
+                  <div className="experience__quest-main">
+                    <h3 className="experience__quest-title">QUEST: {exp.company}</h3>
+                    <p className="experience__quest-role">{exp.role}</p>
                   </div>
-                  <span className="experience__period">
+                  <div className="experience__quest-time">
                     <HiCalendar />
-                    {exp.period}
-                  </span>
+                    <span>{exp.period}</span>
+                  </div>
                 </div>
 
-                <ul className="experience__points">
-                  {exp.points.map((point, i) => (
-                    <li key={i} className="experience__point">
-                      <span className="experience__point-arrow">▹</span>
-                      {point}
-                    </li>
-                  ))}
-                </ul>
+                <div className="experience__objectives">
+                  <span className="experience__objectives-label">OBJECTIVES:</span>
+                  <ul className="experience__points">
+                    {exp.points.map((point, i) => (
+                      <li key={i} className="experience__point">
+                        <span className="experience__point-box" />
+                        <span className="experience__point-text">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <div className="experience__quest-footer">
+                  <span className="experience__loot-label">LOOT_DROPS:</span>
+                  <div className="experience__loot-tags">
+                    {index === 0 && <span>+Photon_Fusion_Expertise</span>}
+                    {index === 1 && <span>+Leadership_Buff</span>}
+                    {index === 2 && <span>+System_Architecture</span>}
+                    <span>+Unity_XP</span>
+                  </div>
+                </div>
               </div>
             </motion.div>
           ))}

@@ -26,11 +26,11 @@ const ParticleBackground = () => {
       reset() {
         this.x = Math.random() * canvas.width
         this.y = Math.random() * canvas.height
-        this.size = Math.random() * 1.5 + 0.3
-        this.speedX = (Math.random() - 0.5) * 0.3
-        this.speedY = (Math.random() - 0.5) * 0.3
-        this.opacity = Math.random() * 0.4 + 0.1
-        const colors = ['0, 212, 255', '168, 85, 247', '0, 255, 136']
+        this.size = Math.random() * 2 + 1 // Slightly larger squares
+        this.speedX = (Math.random() - 0.5) * 0.15 // Slower speed
+        this.speedY = (Math.random() - 0.5) * 0.15
+        this.opacity = Math.random() * 0.5 + 0.2
+        const colors = ['0, 242, 255', '57, 255, 20', '188, 0, 255'] // Gamer palette
         this.color = colors[Math.floor(Math.random() * colors.length)]
       }
 
@@ -43,14 +43,13 @@ const ParticleBackground = () => {
       }
 
       draw() {
-        ctx.beginPath()
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2)
         ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`
-        ctx.fill()
+        // Draw squares instead of circles
+        ctx.fillRect(this.x, this.y, this.size, this.size)
       }
     }
 
-    const particleCount = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000))
+    const particleCount = Math.min(60, Math.floor((canvas.width * canvas.height) / 20000))
     for (let i = 0; i < particleCount; i++) {
       particles.push(new Particle())
     }
@@ -62,10 +61,11 @@ const ParticleBackground = () => {
           const dy = particles[i].y - particles[j].y
           const distance = Math.sqrt(dx * dx + dy * dy)
 
-          if (distance < 120) {
+          if (distance < 150) {
             ctx.beginPath()
-            ctx.strokeStyle = `rgba(0, 212, 255, ${0.06 * (1 - distance / 120)})`
-            ctx.lineWidth = 0.5
+            // Higher contrast lines
+            ctx.strokeStyle = `rgba(0, 242, 255, ${0.12 * (1 - distance / 150)})`
+            ctx.lineWidth = 0.8
             ctx.moveTo(particles[i].x, particles[i].y)
             ctx.lineTo(particles[j].x, particles[j].y)
             ctx.stroke()
