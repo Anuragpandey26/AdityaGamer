@@ -8,31 +8,6 @@ const categories = ['All', 'Multiplayer', 'Platform', 'Unity', 'Steam / PC', 'Mo
 
 const projects = [
   {
-    title: 'WINKASINO',
-    subtitle: 'Online Gaming Platform • Poker, 8 Ball & Cricket',
-    categories: ['Platform', 'Multiplayer', 'Unity'],
-    image: '/images/eightball.jpg',
-    gallery: [
-      '/images/eightball.jpg',
-      '/images/poker-cover.jpg',
-      '/images/poker-gameplay.jpg',
-      '/images/cricket-gameplay.jpg',
-    ],
-    description:
-      'A gaming platform featuring multiple interactive games, including Cricket Slot Game, Poker, and Eight Ball Pool. Focuses on engaging gameplay, smooth interactions, and an enjoyable gaming experience.',
-    gamesDeveloped: ['Cricket Slot Game', 'Poker', 'Eight Ball Pool'],
-    tags: ['Unity', 'WebGL', 'Multiplayer', 'Platform'],
-    link: 'https://winkasino.bet/',
-    linkLabel: 'View Project',
-    ctaText: 'VIEW PROJECT',
-    linkIcon: <FaGlobe />,
-    stats: [
-      { label: 'Type', value: 'Gaming Platform' },
-      { label: 'Games Built', value: '3 Core Titles' },
-      { label: 'Focus', value: 'Smooth Gameplay' },
-    ],
-  },
-  {
     title: 'LEGENDS OF HEARTS',
     subtitle: 'Online Multiplayer Co-op • Gamescom Asia 2026',
     categories: ['Multiplayer', 'Steam / PC', 'Unity'],
