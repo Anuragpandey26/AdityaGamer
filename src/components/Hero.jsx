@@ -64,7 +64,7 @@ const Hero = () => {
           </div>
 
           <div className="hero__meta-row">
-            <span>2+ Years Exp</span>
+            <span>3+ Years Exp</span>
             <span className="hero__meta-dot">•</span>
             <span>50+ Games Built</span>
             <span className="hero__meta-dot">•</span>

@@ -4,7 +4,7 @@ import './About.css'
 
 const stats = [
   { value: '50+', label: 'WebGL & Multiplayer Games' },
-  { value: '2+ Yrs', label: 'Production Experience' },
+  { value: '3+ Yrs', label: 'Production Experience' },
   { value: '3', label: 'Target Platforms (Web, PC, Mobile)' },
   { value: 'Lead', label: 'Team & Studio Delivery' },
 ]
@@ -54,7 +54,7 @@ const About = () => {
               <strong>Photon Fusion (Fusion 2)</strong> and C#.
             </p>
             <p className="about__text">
-              Over the past two years, I've contributed to <strong>50+ production games</strong>{' '}
+              Over the past three years, I've contributed to <strong>50+ production games</strong>{' '}
               spanning fast-paced prototypes, horror survival titles, puzzle platformers, and
               live multiplayer platforms. My focus is clean gameplay architecture, smooth
               performance across browsers and devices, and mentoring teams from concept to ship.

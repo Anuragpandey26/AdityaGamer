@@ -7,7 +7,7 @@ const RESUME_URL = '/Aditya_CV.pdf'
 
 const highlights = [
   { label: 'Role', value: 'Unity & Multiplayer Developer' },
-  { label: 'Experience', value: '2+ Years (6 Roles)' },
+  { label: 'Experience', value: '3+ Years (6 Roles)' },
   { label: 'Specialization', value: 'Photon Fusion 2 • WebGL • C#' },
   { label: 'Education', value: 'B.Tech CSE, MMMUT Gorakhpur' },
 ]
