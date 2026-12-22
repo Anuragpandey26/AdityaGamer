@@ -1,229 +1,150 @@
-.experience__header {
-  margin-bottom: 50px;
-}
-
-.experience__subtitle {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--neon-green);
-  margin-top: 10px;
-  letter-spacing: 2px;
-}
-
-.experience__timeline {
+.exp__timeline {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 22px;
+  padding-left: 44px;
 }
 
-.experience__line {
+.exp__line {
   position: absolute;
-  left: 32px;
-  top: 0;
-  bottom: 0;
+  top: 12px;
+  bottom: 12px;
+  left: 15px;
   width: 2px;
-  background: linear-gradient(to bottom, var(--neon-cyan), var(--neon-purple), transparent);
-  opacity: 0.2;
+  background: linear-gradient(180deg, #a855f7 0%, rgba(139, 92, 246, 0.25) 75%, transparent 100%);
 }
 
-.experience__quest {
+.exp__item {
   position: relative;
-  display: flex;
-  gap: 40px;
-  padding-left: 0;
 }
 
-.experience__quest-marker {
-  position: relative;
-  width: 64px;
-  flex-shrink: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.experience__quest-icon {
-  width: 44px;
-  height: 44px;
-  background: var(--bg-primary);
-  border: 1px solid var(--neon-cyan);
+.exp__dot {
+  position: absolute;
+  left: -44px;
+  top: 18px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #171226;
+  border: 1px solid rgba(168, 85, 247, 0.55);
+  color: #c084fc;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--neon-cyan);
-  font-size: 1.2rem;
-  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  font-size: 0.85rem;
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.3);
 }
 
-.experience__quest--purple .experience__quest-icon { border-color: var(--neon-purple); color: var(--neon-purple); }
-.experience__quest--green .experience__quest-icon { border-color: var(--neon-green); color: var(--neon-green); }
-
-.experience__quest-status {
-  position: absolute;
-  top: -10px;
-  font-family: var(--font-mono);
-  font-size: 0.5rem;
-  background: var(--neon-green);
-  color: #050508;
-  padding: 2px 4px;
-  border-radius: 2px;
-  font-weight: bold;
-}
-
-.experience__quest-card {
-  flex-grow: 1;
-  background: rgba(255, 255, 255, 0.02);
+.exp__card {
+  background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  padding: 25px;
-  transition: all var(--transition-smooth);
+  border-radius: 14px;
+  padding: 22px 24px;
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
-.experience__quest:hover .experience__quest-card {
-  background: rgba(0, 242, 255, 0.03);
-  border-color: rgba(0, 242, 255, 0.3);
-  transform: translateX(10px);
+.exp__card:hover {
+  border-color: rgba(168, 85, 247, 0.38);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
 }
 
-.experience__quest-header {
+.exp__card-header {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 20px;
-  gap: 15px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.experience__quest-title {
+.exp__company {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  color: var(--text-primary);
-  letter-spacing: 1px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #ffffff;
 }
 
-.experience__quest-role {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--neon-cyan);
-  margin-top: 4px;
+.exp__role {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #c4b5fd;
+  margin-top: 2px;
 }
 
-.experience__quest-time {
-  display: flex;
+.exp__period {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.03);
-  padding: 6px 10px;
-  white-space: nowrap;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 500;
 }
 
-.experience__objectives {
-  margin-bottom: 20px;
-}
-
-.experience__objectives-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  margin-bottom: 12px;
-  letter-spacing: 1px;
-}
-
-.experience__points {
+.exp__points {
+  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
-.experience__point {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.experience__point-box {
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--neon-green);
-  margin-top: 6px;
-  flex-shrink: 0;
+.exp__points li {
   position: relative;
-}
-
-.experience__point-box::after {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  background: var(--neon-green);
-  opacity: 0.8;
-}
-
-.experience__point-text {
+  padding-left: 16px;
   font-size: 0.9rem;
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 
-.experience__quest-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding-top: 20px;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
+.exp__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a855f7;
 }
 
-.experience__loot-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-muted);
-}
-
-.experience__loot-tags {
+.exp__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
-.experience__loot-tags span {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: var(--neon-purple);
-  background: rgba(188, 0, 255, 0.05);
-  border: 1px solid rgba(188, 0, 255, 0.2);
-  padding: 2px 8px;
+.exp__tag {
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.24);
+  color: #d8b4fe;
+  font-size: 0.72rem;
+  font-weight: 600;
 }
 
-@media (max-width: 768px) {
-  .experience__quest {
-    gap: 20px;
+@media (max-width: 600px) {
+  .exp__timeline {
+    padding-left: 34px;
   }
-  
-  .experience__line {
-    left: 22px;
+
+  .exp__line {
+    left: 11px;
   }
-  
-  .experience__quest-marker {
-    width: 44px;
+
+  .exp__dot {
+    left: -34px;
+    width: 24px;
+    height: 24px;
+    font-size: 0.72rem;
   }
-  
-  .experience__quest-icon {
-    width: 36px;
-    height: 36px;
-    font-size: 1rem;
-  }
-  
-  .experience__quest-header {
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  .experience__quest:hover .experience__quest-card {
-    transform: none;
+
+  .exp__card {
+    padding: 18px;
   }
 }
-

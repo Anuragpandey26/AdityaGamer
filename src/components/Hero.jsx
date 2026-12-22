@@ -1,174 +1,122 @@
-import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { HiArrowDown, HiDownload, HiMail } from 'react-icons/hi'
-import { FaGamepad } from 'react-icons/fa'
+import { FaPlay } from 'react-icons/fa'
+import { HiDownload } from 'react-icons/hi'
+import { IoSparkles } from 'react-icons/io5'
 import './Hero.css'
 
-const Hero = () => {
-  const [typedText, setTypedText] = useState('')
-  const fullText = 'Unity Game Developer (Multiplayer)'
-  
-  useEffect(() => {
-    let i = 0
-    const interval = setInterval(() => {
-      if (i <= fullText.length) {
-        setTypedText(fullText.slice(0, i))
-        i++
-      } else {
-        clearInterval(interval)
-      }
-    }, 50)
-    return () => clearInterval(interval)
-  }, [])
+const techPills = ['C#', 'Unity Engine', 'Photon Fusion', 'WebGL', 'Gameplay AI', 'Physics']
 
+const Hero = () => {
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
     <section className="hero" id="hero">
-      <div className="hero__background" style={{ backgroundImage: 'url("/images/hero-bg.png")' }} />
-      <div className="hero__grid-overlay" />
-      
-      <div className="hero__content container">
+      <div className="hero__ambient-glow hero__ambient-glow--left" />
+      <div className="hero__ambient-glow hero__ambient-glow--right" />
+
+      <div className="container hero__container">
         <motion.div
-          className="hero__text"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          className="hero__left"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
         >
-          <motion.p 
-            className="hero__greeting"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <FaGamepad className="hero__greeting-icon" />
-            <span className="hero__status-badge">SYSTEM: ONLINE</span>
-          </motion.p>
+          <div className="status-pill hero__availability">
+            <span className="status-pill__dot" />
+            <span>AVAILABLE FOR FULL-TIME & CONTRACT</span>
+          </div>
 
-          <motion.div 
-            className="hero__glitch-container"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-          >
-            <h1 className="hero__name" data-text="Aditya Chaki">
-              Aditya
-              <br />
-              <span className="hero__name-highlight">Chaki</span>
-              <span className="hero__name-dot">_</span>
-            </h1>
-          </motion.div>
+          <h1 className="hero__headline">
+            BUILDING SCALABLE
+            <br />
+            MULTIPLAYER &amp; GAMES
+          </h1>
 
-          <motion.div 
-            className="hero__title-wrapper glitch"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            data-text={typedText}
-          >
-            <span className="hero__title">
-              {typedText}
-              <span className="hero__cursor">_</span>
-            </span>
-          </motion.div>
+          <p className="hero__description">
+            Unity Game Developer specializing in C#, Photon Fusion (Fusion 2), WebGL
+            optimization, and gameplay architecture. Crafting responsive mechanics and
+            high-performance experiences for WebGL, PC &amp; Mobile.
+          </p>
 
-          <motion.p 
-            className="hero__tagline"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.1 }}
-          >
-            <span className="hero__tagline-prefix">{">>"}</span> Building scalable multiplayer games and immersive gameplay
-            experiences with Unity
-          </motion.p>
+          <div className="hero__pills">
+            {techPills.map((pill) => (
+              <span key={pill} className="hero__pill">
+                {pill}
+              </span>
+            ))}
+          </div>
 
-          <motion.div 
-            className="hero__hud-stats"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.3 }}
-          >
-            <div className="hero__hud-panel">
-              <div className="hero__stat">
-                <span className="hero__stat-label">GAMES_BUILT</span>
-                <span className="hero__stat-number">50+</span>
-              </div>
-              <div className="hero__stat-divider" />
-              <div className="hero__stat">
-                <span className="hero__stat-label">EXP_YEARS</span>
-                <span className="hero__stat-number">02+</span>
-              </div>
-              <div className="hero__stat-divider" />
-              <div className="hero__stat">
-                <span className="hero__stat-label">PLATFORMS</span>
-                <span className="hero__stat-number">03</span>
-              </div>
-            </div>
-            <div className="hero__system-status">
-              <div className="hero__status-line"><span>CPU:</span> <div className="hero__status-bar"><div className="hero__status-fill" style={{ width: '85%' }}></div></div></div>
-              <div className="hero__status-line"><span>MEM:</span> <div className="hero__status-bar"><div className="hero__status-fill" style={{ width: '42%' }}></div></div></div>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            className="hero__buttons"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.5 }}
-          >
-            <button className="hero__btn hero__btn--primary" onClick={scrollToProjects}>
-              <span className="hero__btn-bracket">[</span>
-              <span>View Projects</span>
-              <HiArrowDown />
-              <span className="hero__btn-bracket">]</span>
+          <div className="hero__actions">
+            <button className="btn-primary hero__btn-play" onClick={scrollToProjects}>
+              <FaPlay className="hero__btn-icon-sm" />
+              <span>VIEW PROJECTS</span>
             </button>
-            <a href="/Aditya updated resume 2026.pdf" className="hero__btn hero__btn--secondary" download="Aditya_Chaki_Resume.pdf">
-              <span className="hero__btn-bracket">[</span>
+
+            <a
+              href="/Aditya updated resume 2026.pdf"
+              className="btn-secondary"
+              download="Aditya_Chaki_Resume.pdf"
+            >
               <HiDownload />
-              <span>Download Resume</span>
-              <span className="hero__btn-bracket">]</span>
+              <span>DOWNLOAD RESUME</span>
             </a>
-            <button className="hero__btn hero__btn--ghost" onClick={scrollToContact}>
-              <HiMail />
-              <span>Contact Me</span>
-            </button>
-          </motion.div>
+          </div>
+
+          <div className="hero__meta-row">
+            <span>2+ Years Exp</span>
+            <span className="hero__meta-dot">•</span>
+            <span>50+ Games Built</span>
+            <span className="hero__meta-dot">•</span>
+            <span>Unity &amp; Photon Fusion</span>
+            <span className="hero__meta-dot">•</span>
+            <span>WebGL / PC / Mobile</span>
+          </div>
         </motion.div>
 
         <motion.div
-          className="hero__visual"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
+          className="hero__right"
+          initial={{ opacity: 0, scale: 0.96, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.1 }}
         >
-          <div className="hero__power-core">
-            <div className="hero__core-ring hero__core-ring--1" />
-            <div className="hero__core-ring hero__core-ring--2" />
-            <div className="hero__core-ring hero__core-ring--3" />
-            <div className="hero__core-hex" />
-            <div className="hero__core-center">
-              <FaGamepad />
-              <div className="hero__core-glow" />
+          <div className="hero__showcase-card">
+            <img
+              src="/images/owner.jpg"
+              alt="Aditya Chaki - Unity & Multiplayer Game Developer"
+              className="hero__owner-photo"
+            />
+            <div className="hero__showcase-vignette" />
+
+            <div className="hero__showcase-badge">
+              <div className="hero__showcase-badge-icon">
+                <IoSparkles />
+              </div>
+              <div className="hero__showcase-badge-text">
+                <span className="hero__showcase-badge-title">ADITYA CHAKI</span>
+                <span className="hero__showcase-badge-sub">
+                  UNITY • PHOTON FUSION • MULTIPLAYER SYSTEMS
+                </span>
+              </div>
+            </div>
+
+            <div className="hero__showcase-footer">
+              <div className="hero__showcase-role">
+                <span className="hero__showcase-status-dot" />
+                <span>Lead Unity Developer &amp; Gameplay Engineer</span>
+              </div>
+              <button
+                className="hero__showcase-action"
+                onClick={scrollToProjects}
+                aria-label="Explore projects"
+              >
+                <FaPlay />
+              </button>
             </div>
           </div>
         </motion.div>
       </div>
-
-      <motion.div 
-        className="hero__scroll-indicator"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2, duration: 1 }}
-      >
-        <span>Scroll Down</span>
-        <div className="hero__scroll-line" />
-      </motion.div>
     </section>
   )
 }

@@ -1,93 +1,68 @@
-.education__card {
-  max-width: 600px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: 16px;
-  padding: 40px;
+.edu-card {
   display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  position: relative;
-  overflow: hidden;
-  transition: all var(--transition-smooth);
+  align-items: center;
+  gap: 22px;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
-.education__card:hover {
-  border-color: var(--border-glow);
-  background: var(--bg-card-hover);
+.edu-card:hover {
+  border-color: rgba(168, 85, 247, 0.38);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
 }
 
-.education__icon-wrapper {
+.edu-card__icon {
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  background: rgba(168, 85, 247, 0.08);
-  border: 1px solid rgba(168, 85, 247, 0.15);
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: #c084fc;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
-  color: var(--neon-purple);
+  font-size: 1.7rem;
   flex-shrink: 0;
 }
 
-.education__degree {
+.edu-card__info {
+  flex: 1;
+}
+
+.edu-card__degree {
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin-bottom: 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
 }
 
-.education__university {
-  font-size: 0.95rem;
+.edu-card__school {
+  font-size: 0.92rem;
   color: var(--text-secondary);
-  margin-bottom: 12px;
+  margin-top: 3px;
 }
 
-.education__meta {
-  display: flex;
-  gap: 16px;
+.edu-card__badge {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  color: #d8b4fe;
+  font-size: 0.84rem;
+  white-space: nowrap;
 }
 
-.education__cgpa {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.03);
-  padding: 4px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--border-subtle);
+.edu-card__badge strong {
+  color: #ffffff;
 }
 
-.education__cgpa strong {
-  color: var(--neon-purple);
-}
-
-.education__decoration {
-  position: absolute;
-  right: -20px;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0.05;
-}
-
-.education__hex {
-  width: 60px;
-  height: 60px;
-  background: var(--neon-purple);
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  margin: -8px 0;
-}
-
-.education__hex--1 { transform: translateX(20px); }
-.education__hex--3 { transform: translateX(20px); }
-
-@media (max-width: 480px) {
-  .education__card {
+@media (max-width: 640px) {
+  .edu-card {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 28px;
+    align-items: flex-start;
+    padding: 22px;
   }
 }

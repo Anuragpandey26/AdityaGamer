@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react'
 import { HiMenuAlt3, HiX } from 'react-icons/hi'
+import { FaGithub, FaLinkedinIn, FaItchIo } from 'react-icons/fa'
+import { HiMail } from 'react-icons/hi'
 import './Navbar.css'
 
 const navLinks = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'projects', label: 'WORK' },
+  { id: 'skills', label: 'TECH STACK' },
+  { id: 'about', label: 'ABOUT' },
+  { id: 'experience', label: 'EXPERIENCE' },
+  { id: 'resume', label: 'RESUME' },
 ]
 
 const Navbar = () => {
@@ -17,17 +19,18 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-
+      setScrolled(window.scrollY > 24)
       const sections = navLinks.map(l => document.getElementById(l.id))
-      const scrollPos = window.scrollY + 200
+      const scrollPos = window.scrollY + 180
 
+      let current = ''
       for (let i = sections.length - 1; i >= 0; i--) {
         if (sections[i] && sections[i].offsetTop <= scrollPos) {
-          setActiveSection(navLinks[i].id)
+          current = navLinks[i].id
           break
         }
       }
+      setActiveSection(current)
     }
 
     window.addEventListener('scroll', handleScroll)
@@ -45,39 +48,80 @@ const Navbar = () => {
   return (
     <nav className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__container container">
-        <a href="#" className="navbar__logo" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>
-          <span className="navbar__logo-bracket">&lt;</span>
-          AC
-          <span className="navbar__logo-bracket">/&gt;</span>
+        <a
+          href="#hero"
+          className="navbar__brand"
+          onClick={(e) => {
+            e.preventDefault()
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+            setMenuOpen(false)
+          }}
+        >
+          <span className="navbar__brand-name">ADITYA CHAKI</span>
+          <span className="navbar__brand-badge">
+            <span className="navbar__brand-dot" />
+            UNITY & MULTIPLAYER DEVELOPER
+          </span>
         </a>
 
-        <ul className={`navbar__links ${menuOpen ? 'navbar__links--open' : ''}`}>
-          {navLinks.map((link, i) => (
-            <li key={link.id}>
-              <button
-                className={`navbar__link ${activeSection === link.id ? 'navbar__link--active' : ''}`}
-                onClick={() => scrollToSection(link.id)}
-              >
-                <span className="navbar__link-number">0{i + 1}.</span>
-                {link.label}
-              </button>
-            </li>
-          ))}
-          <li>
-            <a
-              href="/Aditya updated resume 2026.pdf"
-              className="navbar__resume-btn"
-              download="Aditya_Chaki_Resume.pdf"
+        <div className={`navbar__nav-group ${menuOpen ? 'navbar__nav-group--open' : ''}`}>
+          <ul className="navbar__links">
+            {navLinks.map((link) => (
+              <li key={link.id}>
+                <button
+                  className={`navbar__link ${activeSection === link.id ? 'navbar__link--active' : ''}`}
+                  onClick={() => scrollToSection(link.id)}
+                >
+                  {link.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="navbar__actions">
+            <button
+              className="btn-primary navbar__cta"
+              onClick={() => scrollToSection('contact')}
             >
-              Resume
-            </a>
-          </li>
-        </ul>
+              HIRE ME / CONTACT
+            </button>
+
+            <div className="navbar__socials">
+              <a
+                href="https://github.com/Aditya-chaki"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+              >
+                <FaGithub />
+              </a>
+              <a
+                href="https://www.linkedin.com/in/aditya-chaki-b1908a230"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+              >
+                <FaLinkedinIn />
+              </a>
+              <a
+                href="https://ralph-the-watcher.itch.io/cricket-slot-game"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Itch.io"
+              >
+                <FaItchIo />
+              </a>
+              <a href="mailto:adityachaki000@gmail.com" aria-label="Email">
+                <HiMail />
+              </a>
+            </div>
+          </div>
+        </div>
 
         <button
           className="navbar__menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
+          aria-label="Toggle navigation menu"
         >
           {menuOpen ? <HiX /> : <HiMenuAlt3 />}
         </button>
