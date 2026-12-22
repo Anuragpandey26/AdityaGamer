@@ -28,7 +28,9 @@ const Education = () => {
 
           <div className="edu-card__info">
             <h3 className="edu-card__degree">B.Tech in Computer Science &amp; Engineering</h3>
-            <p className="edu-card__school">MMMUT Gorakhpur</p>
+            <p className="edu-card__school">
+              Madan Mohan Malviya University of Technology, Gorakhpur &bull; December 2021 – June 2025
+            </p>
           </div>
 
           <div className="edu-card__badge">

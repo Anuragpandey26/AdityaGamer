@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import { FaPlay } from 'react-icons/fa'
 import { HiDownload } from 'react-icons/hi'
-import { IoSparkles } from 'react-icons/io5'
 import './Hero.css'
 
 const techPills = ['C#', 'Unity Engine', 'Photon Fusion', 'WebGL', 'Gameplay AI', 'Physics']
@@ -55,9 +54,9 @@ const Hero = () => {
             </button>
 
             <a
-              href="/Aditya updated resume 2026.pdf"
+              href="/Aditya_CV.pdf"
               className="btn-secondary"
-              download="Aditya_Chaki_Resume.pdf"
+              download="Aditya_CV.pdf"
             >
               <HiDownload />
               <span>DOWNLOAD RESUME</span>
@@ -81,39 +80,14 @@ const Hero = () => {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.1 }}
         >
-          <div className="hero__showcase-card">
-            <img
-              src="/images/owner.jpg"
-              alt="Aditya Chaki - Unity & Multiplayer Game Developer"
-              className="hero__owner-photo"
+          <div className="hero__showcase-card hero__showcase-card--video">
+            <iframe
+              src="https://www.youtube.com/embed/E61s29QM2tg?rel=0&modestbranding=1"
+              title="Aditya Chaki - Featured Gameplay Showcase"
+              className="hero__video-embed"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
             />
-            <div className="hero__showcase-vignette" />
-
-            <div className="hero__showcase-badge">
-              <div className="hero__showcase-badge-icon">
-                <IoSparkles />
-              </div>
-              <div className="hero__showcase-badge-text">
-                <span className="hero__showcase-badge-title">ADITYA CHAKI</span>
-                <span className="hero__showcase-badge-sub">
-                  UNITY • PHOTON FUSION • MULTIPLAYER SYSTEMS
-                </span>
-              </div>
-            </div>
-
-            <div className="hero__showcase-footer">
-              <div className="hero__showcase-role">
-                <span className="hero__showcase-status-dot" />
-                <span>Lead Unity Developer &amp; Gameplay Engineer</span>
-              </div>
-              <button
-                className="hero__showcase-action"
-                onClick={scrollToProjects}
-                aria-label="Explore projects"
-              >
-                <FaPlay />
-              </button>
-            </div>
           </div>
         </motion.div>
       </div>

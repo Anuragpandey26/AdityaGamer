@@ -29,7 +29,7 @@ const Footer = () => {
             <FaLinkedinIn />
           </a>
           <a
-            href="https://ralph-the-watcher.itch.io/cricket-slot-game"
+            href="https://ralph-the-watcher.itch.io/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Itch.io"

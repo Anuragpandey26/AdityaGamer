@@ -3,11 +3,11 @@ import { useInView } from 'react-intersection-observer'
 import { HiDownload, HiExternalLink, HiDocumentText } from 'react-icons/hi'
 import './Resume.css'
 
-const RESUME_URL = '/Aditya updated resume 2026.pdf'
+const RESUME_URL = '/Aditya_CV.pdf'
 
 const highlights = [
   { label: 'Role', value: 'Unity & Multiplayer Developer' },
-  { label: 'Experience', value: '2+ Years (5 Studios)' },
+  { label: 'Experience', value: '2+ Years (6 Roles)' },
   { label: 'Specialization', value: 'Photon Fusion 2 • WebGL • C#' },
   { label: 'Education', value: 'B.Tech CSE, MMMUT Gorakhpur' },
 ]
@@ -36,7 +36,7 @@ const Resume = () => {
             </a>
             <a
               href={RESUME_URL}
-              download="Aditya_Chaki_Resume.pdf"
+              download="Aditya_CV.pdf"
               className="btn-primary"
             >
               <HiDownload />
@@ -68,11 +68,11 @@ const Resume = () => {
           <div className="resume__viewer-bar">
             <div className="resume__viewer-file">
               <HiDocumentText />
-              <span>Aditya_Chaki_Resume.pdf</span>
+              <span>Aditya_CV.pdf</span>
             </div>
             <a
               href={RESUME_URL}
-              download="Aditya_Chaki_Resume.pdf"
+              download="Aditya_CV.pdf"
               className="resume__viewer-dl"
             >
               <HiDownload />

@@ -85,6 +85,58 @@
   transform: scale(1.06);
 }
 
+.project-card__badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 92, 246, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.project-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(168, 85, 247, 0.35), transparent 55%),
+    radial-gradient(circle at 75% 75%, rgba(99, 102, 241, 0.28), transparent 55%),
+    #140f24;
+  padding: 20px;
+  text-align: center;
+}
+
+.project-card__placeholder-icon {
+  font-size: 2rem;
+  color: #c4b5fd;
+  margin-bottom: 4px;
+}
+
+.project-card__placeholder-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+.project-card__placeholder-sub {
+  font-size: 0.76rem;
+  color: #c4b5fd;
+}
+
 .project-card__media-overlay {
   position: absolute;
   inset: 0;
@@ -129,6 +181,12 @@
   gap: 12px;
 }
 
+.project-card__links {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .project-card__link-primary {
   display: inline-flex;
   align-items: center;
@@ -144,6 +202,34 @@
 .project-card__link-primary:hover {
   color: #c084fc;
   gap: 9px;
+}
+
+.project-card__link-disabled {
+  font-family: var(--font-display);
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.project-card__link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: #d8b4fe;
+  font-size: 0.85rem;
+  transition: all var(--transition-fast);
+}
+
+.project-card__link-icon:hover {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: rgba(168, 85, 247, 0.55);
+  color: #ffffff;
 }
 
 .project-card__link-secondary {
@@ -229,6 +315,75 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, transparent 55%, #130f1e 100%);
+}
+
+.project-modal__media--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(168, 85, 247, 0.35), transparent 55%),
+    #140f24;
+}
+
+.project-modal__gallery {
+  display: flex;
+  gap: 10px;
+  padding: 14px 28px 0;
+  overflow-x: auto;
+}
+
+.project-modal__thumb {
+  width: 76px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #0d0a15;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
+}
+
+.project-modal__thumb:hover,
+.project-modal__thumb--active {
+  opacity: 1;
+  border-color: #a855f7;
+}
+
+.project-modal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-modal__games {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.project-modal__games-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.project-modal__game-chip {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .project-modal__content {
@@ -325,7 +480,76 @@
     grid-template-columns: 1fr;
   }
 
-  .project-modal__content {
+  .project-modal__media--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background:
+    radial-gradient(circle at 30% 25%, rgba(168, 85, 247, 0.35), transparent 55%),
+    #140f24;
+}
+
+.project-modal__gallery {
+  display: flex;
+  gap: 10px;
+  padding: 14px 28px 0;
+  overflow-x: auto;
+}
+
+.project-modal__thumb {
+  width: 76px;
+  height: 48px;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid transparent;
+  background: #0d0a15;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.65;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
+}
+
+.project-modal__thumb:hover,
+.project-modal__thumb--active {
+  opacity: 1;
+  border-color: #a855f7;
+}
+
+.project-modal__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-modal__games {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.project-modal__games-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.project-modal__game-chip {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.project-modal__content {
     padding: 18px 20px 24px;
   }
 }

@@ -1,27 +1,135 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { HiArrowRight, HiX, HiExternalLink } from 'react-icons/hi'
-import { FaSteam, FaGooglePlay, FaGlobe, FaItchIo } from 'react-icons/fa'
+import { FaSteam, FaGooglePlay, FaGlobe, FaItchIo, FaInstagram, FaUsers } from 'react-icons/fa'
 import './Projects.css'
 
-const categories = ['All', 'Multiplayer', 'Unity', 'Steam / PC', 'Mobile']
+const categories = ['All', 'Multiplayer', 'Platform', 'Unity', 'Steam / PC', 'Mobile']
 
 const projects = [
   {
-    title: 'AUREALONE',
-    subtitle: 'WebGL • Photon Fusion • UI & Systems',
-    categories: ['Multiplayer', 'Unity'],
-    image: '/images/AUREALONE.jpeg',
+    title: 'WINKASINO',
+    subtitle: 'Online Gaming Platform • Poker, 8 Ball & Cricket',
+    categories: ['Platform', 'Multiplayer', 'Unity'],
+    image: '/images/eightball.jpg',
+    gallery: [
+      '/images/eightball.jpg',
+      '/images/poker-cover.jpg',
+      '/images/poker-gameplay.jpg',
+      '/images/cricket-gameplay.jpg',
+    ],
     description:
-      'Built and contributed to a scalable gaming platform experience with a focus on interactive systems, responsive UI, and smooth user engagement. Delivered polished gameplay features and optimized overall performance across WebGL browsers.',
-    tags: ['React', 'WebGL', 'Photon Fusion', 'UI Optimization'],
-    link: 'https://aurealone.com/',
-    linkLabel: 'Visit Platform',
+      'A gaming platform featuring multiple interactive games, including Cricket Slot Game, Poker, and Eight Ball Pool. Focuses on engaging gameplay, smooth interactions, and an enjoyable gaming experience.',
+    gamesDeveloped: ['Cricket Slot Game', 'Poker', 'Eight Ball Pool'],
+    tags: ['Unity', 'WebGL', 'Multiplayer', 'Platform'],
+    link: 'https://winkasino.bet/',
+    linkLabel: 'View Project',
+    ctaText: 'VIEW PROJECT',
     linkIcon: <FaGlobe />,
     stats: [
-      { label: 'Platform', value: 'Web / WebGL' },
-      { label: 'Focus', value: 'UI & Systems' },
-      { label: 'Networking', value: 'Photon Fusion' },
+      { label: 'Type', value: 'Gaming Platform' },
+      { label: 'Games Built', value: '3 Core Titles' },
+      { label: 'Focus', value: 'Smooth Gameplay' },
+    ],
+  },
+  {
+    title: 'LEGENDS OF HEARTS',
+    subtitle: 'Online Multiplayer Co-op • Gamescom Asia 2026',
+    categories: ['Multiplayer', 'Steam / PC', 'Unity'],
+    image: '/images/legends-of-hearts.jpg',
+    badge: 'Gamescom Asia 2026',
+    description:
+      'An online multiplayer cooperative game where players team up and experience gameplay together. The project was recently showcased at Gamescom Asia 2026, highlighting its development and multiplayer experience.',
+    tags: ['Unity', 'Co-op Multiplayer', 'Steam', 'Gamescom Asia 2026'],
+    link: 'https://store.steampowered.com/app/5203690/Legends_of_Hearts/',
+    linkLabel: 'View on Steam',
+    ctaText: 'VIEW ON STEAM',
+    linkIcon: <FaSteam />,
+    stats: [
+      { label: 'Type', value: 'Co-op Multiplayer' },
+      { label: 'Showcase', value: 'Gamescom Asia 2026' },
+      { label: 'Platform', value: 'Steam (PC)' },
+    ],
+  },
+  {
+    title: 'AUREALONE',
+    subtitle: 'Crypto-Based Multiplayer Matching • WebGL',
+    categories: ['Platform', 'Multiplayer', 'Unity'],
+    image: '/images/AUREALONE.jpeg',
+    description:
+      'An online multiplayer matching game built around a crypto-based gaming concept featuring 50+ WebGL multiplayer games. Players can interact through both Multiplayer and Single Player experiences.',
+    tags: ['WebGL', 'Photon Fusion', 'Crypto Matchmaking', '50+ Games'],
+    link: 'https://aurealone.com/',
+    linkLabel: 'Visit Website',
+    ctaText: 'VISIT WEBSITE',
+    linkIcon: <FaGlobe />,
+    secondaryLink: 'https://www.instagram.com/aureal_one/',
+    secondaryLabel: 'Instagram',
+    secondaryIcon: <FaInstagram />,
+    stats: [
+      { label: 'Type', value: 'Crypto Matchmaking' },
+      { label: 'Games', value: '50+ WebGL Titles' },
+      { label: 'Modes', value: 'Multi & Single' },
+    ],
+  },
+  {
+    title: 'POKER (RAISE POKER)',
+    subtitle: 'Unity • Card Game • Winkasino',
+    categories: ['Platform', 'Multiplayer', 'Unity'],
+    image: '/images/poker-cover.jpg',
+    imagePosition: 'center 25%',
+    gallery: ['/images/poker-cover.jpg', '/images/poker-gameplay.jpg'],
+    description:
+      'A rich, interactive poker game developed for the Winkasino platform. Features smooth Raise, Check, Call, and Fold mechanics, multi-seat table UI, and real-time win probability feedback.',
+    tags: ['Unity', 'C#', 'Card Game', 'Winkasino'],
+    link: 'https://winkasino.bet/',
+    linkLabel: 'View on Winkasino',
+    ctaText: 'VIEW PROJECT',
+    linkIcon: <FaGlobe />,
+    stats: [
+      { label: 'Platform', value: 'Winkasino' },
+      { label: 'Genre', value: 'Poker / Card Game' },
+      { label: 'Engine', value: 'Unity' },
+    ],
+  },
+  {
+    title: '8 BALL',
+    subtitle: '8 Ball Scratch • Winkasino',
+    categories: ['Platform', 'Unity'],
+    image: '/images/eightball.jpg',
+    description:
+      'Fast-paced 8 Ball pool/scratch game built for the Winkasino gaming platform with tiered bet amounts (100 to 10,000), sharp table visuals, and responsive player controls.',
+    tags: ['Unity', 'C#', '8 Ball Pool', 'Winkasino'],
+    link: 'https://winkasino.bet/',
+    linkLabel: 'View on Winkasino',
+    ctaText: 'VIEW PROJECT',
+    linkIcon: <FaGlobe />,
+    stats: [
+      { label: 'Platform', value: 'Winkasino' },
+      { label: 'Genre', value: '8 Ball Pool' },
+      { label: 'Bet Tiers', value: '100 – 10,000' },
+    ],
+  },
+  {
+    title: 'CRICKET',
+    subtitle: 'Cricket Slot Game • Hybrid Casual',
+    categories: ['Platform', 'Unity', 'Steam / PC'],
+    image: '/images/cricket-gameplay.jpg',
+    gallery: ['/images/cricket-gameplay.jpg', '/images/SLOTCRICKET.jpeg'],
+    description:
+      'A unique hybrid game combining fast-paced 2D cricket action with slot-machine mechanics. Features target chases, wickets & balls tracking, scatter/bonus triggers, and reward progression.',
+    tags: ['Unity', 'C#', '2D Gameplay', 'Winkasino'],
+    link: 'https://ralph-the-watcher.itch.io/cricket-slot-game',
+    linkLabel: 'Play on Itch.io',
+    ctaText: 'PLAY ON ITCH.IO',
+    linkIcon: <FaItchIo />,
+    secondaryLink: 'https://winkasino.bet/',
+    secondaryLabel: 'Winkasino',
+    secondaryIcon: <FaGlobe />,
+    stats: [
+      { label: 'Platform', value: 'Web / Winkasino' },
+      { label: 'Genre', value: 'Cricket Slot Hybrid' },
+      { label: 'Publisher', value: 'Itch.io' },
     ],
   },
   {
@@ -30,10 +138,11 @@ const projects = [
     categories: ['Unity', 'Mobile'],
     image: '/images/CODEBERAKER.jpeg',
     description:
-      'A 2D top-down stealth strategy game where players infiltrate high-security facilities using stealth mechanics and time manipulation abilities. Developed engaging gameplay systems including AI behavior, level progression, and immersive player interactions.',
+      'A 2D top-down stealth strategy game where players infiltrate high-security facilities using stealth mechanics and time manipulation abilities. Developed engaging AI behavior, level progression, and player interactions.',
     tags: ['Unity', 'C#', 'AI Systems', 'Mobile'],
     link: 'https://play.google.com/store/apps/details?id=com.JabszGamingStudios.TheCodeBreaker&pcampaignid=web_share',
     linkLabel: 'Play Store',
+    ctaText: 'PLAY STORE',
     linkIcon: <FaGooglePlay />,
     stats: [
       { label: 'Platform', value: 'Android' },
@@ -43,19 +152,20 @@ const projects = [
   },
   {
     title: 'INVERTA',
-    subtitle: 'Unity • C# • 2.5D Gravity Puzzle',
+    subtitle: 'Unity 3D • C# • Anti-Gravity Puzzle',
     categories: ['Unity', 'Steam / PC'],
     image: '/images/INVERTA.jpeg',
     description:
-      'A 2.5D puzzle-platformer set in a post-apocalyptic world where players manipulate gravity to navigate environments and solve complex puzzles. Contributed to gameplay programming, puzzle mechanics, and creating immersive player experiences.',
-    tags: ['Unity', 'C#', '2.5D Puzzle', 'Physics'],
+      'Developed a 3D puzzle game where players use anti-gravity to solve puzzles and escape the city. Each level features a unique design with distinct sets of traps and enemies. Released on Steam.',
+    tags: ['Unity 3D', 'C#', 'Anti-Gravity', 'Steam'],
     link: 'https://store.steampowered.com/app/3550930/INVERTA/',
     linkLabel: 'View on Steam',
+    ctaText: 'VIEW ON STEAM',
     linkIcon: <FaSteam />,
     stats: [
       { label: 'Platform', value: 'Steam (PC)' },
-      { label: 'Genre', value: 'Puzzle Platformer' },
-      { label: 'Mechanics', value: 'Gravity Physics' },
+      { label: 'Date', value: 'Mar – May 2025' },
+      { label: 'Mechanics', value: 'Anti-Gravity' },
     ],
   },
   {
@@ -64,32 +174,16 @@ const projects = [
     categories: ['Unity', 'Mobile'],
     image: '/images/BEYONDSLEEP.jpeg',
     description:
-      'A first-person survival horror game set in an abandoned hospital, combining exploration, puzzle-solving, and stealth-based survival mechanics. Led development efforts including gameplay systems, AI interactions, and atmospheric design.',
+      'A horror survival game based on the Russian Sleep Experiment, released on Google Play Store. Led development efforts using C# and Unity including gameplay systems, AI interactions, and atmospheric design.',
     tags: ['Unity', 'C#', 'First-Person', 'Horror AI'],
     link: 'https://play.google.com/store/apps/details?id=com.JabszGamingStudios.BeyondSleep&pcampaignid=web_share',
     linkLabel: 'Play Store',
+    ctaText: 'PLAY STORE',
     linkIcon: <FaGooglePlay />,
     stats: [
       { label: 'Role', value: 'Lead Developer' },
-      { label: 'Platform', value: 'Android' },
-      { label: 'Genre', value: 'Survival Horror' },
-    ],
-  },
-  {
-    title: 'CRICKET SLOT GAME',
-    subtitle: 'Unity • C# • 2D Hybrid Gameplay',
-    categories: ['Unity', 'Steam / PC'],
-    image: '/images/SLOTCRICKET.jpeg',
-    description:
-      'A unique hybrid game combining fast-paced 2D cricket gameplay with slot-machine mechanics to create an engaging casual gaming experience. Developed gameplay flow, reward systems, and progression mechanics.',
-    tags: ['Unity', 'C#', '2D Gameplay', 'Casual Slot'],
-    link: 'https://ralph-the-watcher.itch.io/cricket-slot-game',
-    linkLabel: 'Play on Itch.io',
-    linkIcon: <FaItchIo />,
-    stats: [
-      { label: 'Platform', value: 'Web / PC' },
-      { label: 'Genre', value: 'Casual Hybrid' },
-      { label: 'Publisher', value: 'Itch.io' },
+      { label: 'Date', value: 'October 2024' },
+      { label: 'Platform', value: 'Play Store' },
     ],
   },
 ]
@@ -97,15 +191,26 @@ const projects = [
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
+  const [activeImage, setActiveImage] = useState(null)
 
   const filteredProjects =
     activeCategory === 'All'
       ? projects
       : projects.filter((p) => p.categories.includes(activeCategory))
 
+  const openModal = (project) => {
+    setSelectedProject(project)
+    setActiveImage(project.gallery?.[0] || project.image || null)
+  }
+
+  const closeModal = () => {
+    setSelectedProject(null)
+    setActiveImage(null)
+  }
+
   useEffect(() => {
     const handleEsc = (e) => {
-      if (e.key === 'Escape') setSelectedProject(null)
+      if (e.key === 'Escape') closeModal()
     }
     if (selectedProject) {
       document.body.style.overflow = 'hidden'
@@ -149,24 +254,40 @@ const Projects = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: index * 0.05 }}
+                transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24) }}
                 className="project-card"
               >
                 <div
                   className="project-card__media"
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => openModal(project)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') setSelectedProject(project)
+                    if (e.key === 'Enter' || e.key === ' ') openModal(project)
                   }}
                 >
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className="project-card__img"
-                    loading="lazy"
-                  />
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="project-card__img"
+                      style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div className="project-card__placeholder">
+                      <FaUsers className="project-card__placeholder-icon" />
+                      <span className="project-card__placeholder-title">{project.title}</span>
+                      <span className="project-card__placeholder-sub">
+                        Online Multiplayer Co-op
+                      </span>
+                    </div>
+                  )}
+
+                  {project.badge && (
+                    <span className="project-card__badge">{project.badge}</span>
+                  )}
+
                   <div className="project-card__media-overlay" />
                 </div>
 
@@ -177,20 +298,41 @@ const Projects = () => {
                   </div>
 
                   <div className="project-card__footer">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-card__link-primary"
-                    >
-                      <span>VIEW GAME</span>
-                      <HiArrowRight />
-                    </a>
+                    <div className="project-card__links">
+                      {project.link ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-card__link-primary"
+                        >
+                          <span>{project.ctaText}</span>
+                          <HiArrowRight />
+                        </a>
+                      ) : (
+                        <span className="project-card__link-disabled">
+                          {project.ctaText}
+                        </span>
+                      )}
+
+                      {project.secondaryLink && (
+                        <a
+                          href={project.secondaryLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-card__link-icon"
+                          title={project.secondaryLabel}
+                          aria-label={`${project.title} ${project.secondaryLabel}`}
+                        >
+                          {project.secondaryIcon}
+                        </a>
+                      )}
+                    </div>
 
                     <button
                       type="button"
                       className="project-card__link-secondary"
-                      onClick={() => setSelectedProject(project)}
+                      onClick={() => openModal(project)}
                     >
                       TECH BREAKDOWN
                     </button>
@@ -210,7 +352,7 @@ const Projects = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
+            onClick={closeModal}
           >
             <motion.div
               className="project-modal"
@@ -222,22 +364,61 @@ const Projects = () => {
             >
               <button
                 className="project-modal__close"
-                onClick={() => setSelectedProject(null)}
+                onClick={closeModal}
                 aria-label="Close modal"
               >
                 <HiX />
               </button>
 
-              <div className="project-modal__media">
-                <img src={selectedProject.image} alt={selectedProject.title} />
-                <div className="project-modal__media-fade" />
-              </div>
+              {activeImage ? (
+                <div className="project-modal__media">
+                  <img src={activeImage} alt={selectedProject.title} />
+                  <div className="project-modal__media-fade" />
+                </div>
+              ) : (
+                <div className="project-modal__media project-modal__media--placeholder">
+                  <FaUsers className="project-card__placeholder-icon" />
+                  <span className="project-card__placeholder-title">
+                    {selectedProject.title}
+                  </span>
+                </div>
+              )}
+
+              {selectedProject.gallery && selectedProject.gallery.length > 1 && (
+                <div className="project-modal__gallery">
+                  {selectedProject.gallery.map((imgUrl) => (
+                    <button
+                      key={imgUrl}
+                      type="button"
+                      className={`project-modal__thumb ${
+                        activeImage === imgUrl ? 'project-modal__thumb--active' : ''
+                      }`}
+                      onClick={() => setActiveImage(imgUrl)}
+                    >
+                      <img src={imgUrl} alt="" />
+                    </button>
+                  ))}
+                </div>
+              )}
 
               <div className="project-modal__content">
                 <p className="section-eyebrow">Tech Breakdown</p>
                 <h3 className="project-modal__title">{selectedProject.title}</h3>
                 <p className="project-modal__subtitle">{selectedProject.subtitle}</p>
                 <p className="project-modal__desc">{selectedProject.description}</p>
+
+                {selectedProject.gamesDeveloped && (
+                  <div className="project-modal__games">
+                    <span className="project-modal__games-label">Games Developed</span>
+                    <div className="project-modal__tags" style={{ marginBottom: 0 }}>
+                      {selectedProject.gamesDeveloped.map((g) => (
+                        <span key={g} className="project-modal__game-chip">
+                          {g}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="project-modal__stats">
                   {selectedProject.stats.map((stat) => (
@@ -257,20 +438,31 @@ const Projects = () => {
                 </div>
 
                 <div className="project-modal__actions">
-                  <a
-                    href={selectedProject.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                  >
-                    {selectedProject.linkIcon}
-                    <span>{selectedProject.linkLabel}</span>
-                    <HiExternalLink />
-                  </a>
-                  <button
-                    className="btn-secondary"
-                    onClick={() => setSelectedProject(null)}
-                  >
+                  {selectedProject.link && (
+                    <a
+                      href={selectedProject.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                    >
+                      {selectedProject.linkIcon}
+                      <span>{selectedProject.linkLabel}</span>
+                      <HiExternalLink />
+                    </a>
+                  )}
+                  {selectedProject.secondaryLink && (
+                    <a
+                      href={selectedProject.secondaryLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary"
+                    >
+                      {selectedProject.secondaryIcon}
+                      <span>{selectedProject.secondaryLabel}</span>
+                      <HiExternalLink />
+                    </a>
+                  )}
+                  <button className="btn-secondary" onClick={closeModal}>
                     CLOSE
                   </button>
                 </div>
