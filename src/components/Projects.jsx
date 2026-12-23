@@ -227,7 +227,11 @@ const projects = [
     badge: '2D Racing',
     badgeType: '2d',
     image: '/images/chase-breaker.jpg',
-    gallery: ['/images/chase-breaker.jpg'],
+    gallery: [
+      '/images/chase-breaker.jpg',
+      '/images/chase-breaker-2.jpg',
+      '/images/chase-breaker-3.jpg',
+    ],
     shortDesc:
       'A 2D multiplayer bike racing game where two players race to outrun each other and cross the finish line first.',
     description:
