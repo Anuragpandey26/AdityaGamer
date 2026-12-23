@@ -1,10 +1,18 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { HiArrowRight, HiX, HiExternalLink } from 'react-icons/hi'
+import {
+  HiArrowRight,
+  HiX,
+  HiExternalLink,
+  HiChevronLeft,
+  HiChevronRight,
+  HiZoomIn,
+  HiZoomOut,
+} from 'react-icons/hi'
 import { FaSteam, FaGooglePlay, FaGlobe, FaItchIo, FaInstagram, FaUsers } from 'react-icons/fa'
 import './Projects.css'
 
-const categories = ['All', 'Multiplayer', 'Platform', 'Unity', 'Steam / PC', 'Mobile']
+const categories = ['All', 'PvP Games', 'Multiplayer', '2D', '3D', 'Platform', 'Unity', 'Steam / PC', 'Mobile']
 
 const projects = [
   {
@@ -161,21 +169,155 @@ const projects = [
       { label: 'Platform', value: 'Play Store' },
     ],
   },
+  // ===== Six Online Multiplayer PvP Games =====
+  {
+    title: 'WAVE WARFARE',
+    subtitle: '2D Online Multiplayer PvP',
+    categories: ['PvP Games', 'Multiplayer', '2D', 'Unity'],
+    badge: '2D PvP',
+    badgeType: '2d',
+    image: '/images/wave-warfare.jpg',
+    gallery: ['/images/wave-warfare.jpg'],
+    shortDesc:
+      'A 2D sea-based PvP fighting game where two players battle on the water to eliminate their opponent first.',
+    description:
+      'A 2D sea-based PvP fighting game where two players battle against each other on the water. The objective is simple: eliminate your opponent before they defeat you. The first player to die loses the match.',
+    tags: ['2D', 'Online PvP', 'Unity', 'Multiplayer'],
+    link: null,
+    ctaText: 'PVP GAME',
+    stats: [
+      { label: 'Dimension', value: '2D' },
+      { label: 'Mode', value: 'Online PvP (1v1)' },
+      { label: 'Genre', value: 'Sea Fighting' },
+    ],
+  },
+  {
+    title: 'HEAD BALL',
+    subtitle: '2D Online Multiplayer PvP',
+    categories: ['PvP Games', 'Multiplayer', '2D', 'Unity'],
+    badge: '2D PvP',
+    badgeType: '2d',
+    image: '/images/head-ball.jpg',
+    gallery: ['/images/head-ball.jpg'],
+    shortDesc:
+      'A competitive 2D multiplayer sports game blending volleyball-inspired gameplay with fast head-to-head action.',
+    description:
+      "A competitive 2D multiplayer sports game where two players face off and try to score the ball in their opponent's court, combining volleyball-inspired gameplay with fast-paced head-to-head action.",
+    tags: ['2D', 'Online PvP', 'Sports', 'Unity'],
+    link: null,
+    ctaText: 'PVP GAME',
+    stats: [
+      { label: 'Dimension', value: '2D' },
+      { label: 'Mode', value: 'Online PvP (1v1)' },
+      { label: 'Genre', value: 'Sports / Volleyball' },
+    ],
+  },
+  {
+    title: 'CHASE BREAKER',
+    subtitle: '2D Online Multiplayer Racing',
+    categories: ['PvP Games', 'Multiplayer', '2D', 'Unity'],
+    badge: '2D Racing',
+    badgeType: '2d',
+    image: '/images/chase-breaker.jpg',
+    gallery: ['/images/chase-breaker.jpg'],
+    shortDesc:
+      'A 2D multiplayer bike racing game where two players race to outrun each other and cross the finish line first.',
+    description:
+      'A 2D multiplayer bike racing game where two players race against each other to reach the finish line first. The goal is to outrun your opponent and claim victory.',
+    tags: ['2D', 'Online PvP', 'Bike Racing', 'Unity'],
+    link: null,
+    ctaText: 'PVP RACING',
+    stats: [
+      { label: 'Dimension', value: '2D' },
+      { label: 'Mode', value: 'Online PvP (1v1)' },
+      { label: 'Genre', value: 'Bike Racing' },
+    ],
+  },
+  {
+    title: '3D SNIPER',
+    subtitle: '3D Shooting Game',
+    categories: ['PvP Games', 'Multiplayer', '3D', 'Unity'],
+    badge: '3D Shooter',
+    badgeType: '3d',
+    image: '/images/3d-sniper.jpg',
+    gallery: ['/images/3d-sniper.jpg'],
+    shortDesc:
+      'A 3D sniper shooting game focused on precision, aim, and eliminating enemy targets across the battlefield.',
+    description:
+      'A 3D sniper shooting game where players take on the role of a sniper and aim to eliminate enemy targets with precision and accuracy.',
+    tags: ['3D', 'Sniper', 'Online PvP', 'Unity 3D'],
+    link: null,
+    ctaText: '3D SHOOTER',
+    stats: [
+      { label: 'Dimension', value: '3D' },
+      { label: 'Mode', value: 'Online PvP' },
+      { label: 'Genre', value: 'Sniper Shooting' },
+    ],
+  },
+  {
+    title: 'TARGETRY',
+    subtitle: '3D Archery Game',
+    categories: ['PvP Games', 'Multiplayer', '3D', 'Unity'],
+    badge: '3D Archery',
+    badgeType: '3d',
+    image: '/images/targetry.jpg',
+    gallery: ['/images/targetry.jpg'],
+    shortDesc:
+      'A 3D archery game where players aim for the bullseye and compete on precision, wind reading, and shooting skill.',
+    description:
+      'A 3D archery game where players take the role of an archer and aim for the bullseye to score points on the target board. Test your precision, aim, and shooting skills.',
+    tags: ['3D', 'Archery', 'Online PvP', 'Unity 3D'],
+    link: null,
+    ctaText: '3D ARCHERY',
+    stats: [
+      { label: 'Dimension', value: '3D' },
+      { label: 'Mode', value: 'Online PvP' },
+      { label: 'Genre', value: 'Archery' },
+    ],
+  },
+  {
+    title: 'HIGHWAY RIVALS',
+    subtitle: '3D FPS Racing / Online Multiplayer PvP',
+    categories: ['PvP Games', 'Multiplayer', '3D', 'Unity'],
+    badge: '3D PvP',
+    badgeType: '3d',
+    image: '/images/highway-rivals.jpg',
+    gallery: ['/images/highway-rivals.jpg'],
+    shortDesc:
+      'A 3D first-person racing game where two players overtake rivals at high speed to reach the finish line first.',
+    description:
+      'A 3D first-person racing game where two players compete in high-speed car races. The objective is to overtake your opponent and cross the finish line first.',
+    tags: ['3D', 'FPS Racing', 'Online PvP', 'Unity 3D'],
+    link: null,
+    ctaText: '3D RACING',
+    stats: [
+      { label: 'Dimension', value: '3D (FPS)' },
+      { label: 'Mode', value: 'Online PvP (1v1)' },
+      { label: 'Genre', value: 'Car Racing' },
+    ],
+  },
 ]
+
+const getGallery = (project) =>
+  project.gallery?.length ? project.gallery : project.image ? [project.image] : []
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState('All')
   const [selectedProject, setSelectedProject] = useState(null)
   const [activeImage, setActiveImage] = useState(null)
+  const [cardSlides, setCardSlides] = useState({})
+  const [lightbox, setLightbox] = useState(null) // { title, images, index }
+  const [isZoomed, setIsZoomed] = useState(false)
 
   const filteredProjects =
     activeCategory === 'All'
       ? projects
       : projects.filter((p) => p.categories.includes(activeCategory))
 
-  const openModal = (project) => {
+  const openModal = (project, startIdx = 0) => {
+    const imgs = getGallery(project)
     setSelectedProject(project)
-    setActiveImage(project.gallery?.[0] || project.image || null)
+    setActiveImage(imgs[startIdx] || project.image || null)
   }
 
   const closeModal = () => {
@@ -183,19 +325,63 @@ const Projects = () => {
     setActiveImage(null)
   }
 
+  const openLightbox = (project, startIdx = 0) => {
+    const imgs = getGallery(project)
+    if (!imgs.length) return
+    setIsZoomed(false)
+    setLightbox({
+      title: project.title,
+      subtitle: project.subtitle,
+      images: imgs,
+      index: startIdx,
+    })
+  }
+
+  const closeLightbox = () => {
+    setLightbox(null)
+    setIsZoomed(false)
+  }
+
+  const stepLightbox = useCallback((delta) => {
+    setIsZoomed(false)
+    setLightbox((prev) => {
+      if (!prev || prev.images.length <= 1) return prev
+      const next = (prev.index + delta + prev.images.length) % prev.images.length
+      return { ...prev, index: next }
+    })
+  }, [])
+
+  const stepCardSlide = (e, project, delta) => {
+    e.stopPropagation()
+    const imgs = getGallery(project)
+    if (imgs.length <= 1) return
+    setCardSlides((prev) => {
+      const current = prev[project.title] || 0
+      const next = (current + delta + imgs.length) % imgs.length
+      return { ...prev, [project.title]: next }
+    })
+  }
+
   useEffect(() => {
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') closeModal()
+    const handleKey = (e) => {
+      if (e.key === 'Escape') {
+        if (lightbox) closeLightbox()
+        else if (selectedProject) closeModal()
+      } else if (lightbox && e.key === 'ArrowRight') {
+        stepLightbox(1)
+      } else if (lightbox && e.key === 'ArrowLeft') {
+        stepLightbox(-1)
+      }
     }
-    if (selectedProject) {
+    if (selectedProject || lightbox) {
       document.body.style.overflow = 'hidden'
-      window.addEventListener('keydown', handleEsc)
+      window.addEventListener('keydown', handleKey)
     }
     return () => {
       document.body.style.overflow = ''
-      window.removeEventListener('keydown', handleEsc)
+      window.removeEventListener('keydown', handleKey)
     }
-  }, [selectedProject])
+  }, [selectedProject, lightbox, stepLightbox])
 
   return (
     <section className="projects section" id="projects">
@@ -222,99 +408,160 @@ const Projects = () => {
 
         <div className="projects__grid">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
-              <motion.article
-                key={project.title}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24) }}
-                className="project-card"
-              >
-                <div
-                  className="project-card__media"
-                  onClick={() => openModal(project)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') openModal(project)
-                  }}
+            {filteredProjects.map((project, index) => {
+              const gallery = getGallery(project)
+              const slideIndex = cardSlides[project.title] || 0
+              const currentImg = gallery[slideIndex] || project.image
+
+              return (
+                <motion.article
+                  key={project.title}
+                  layout
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24) }}
+                  className="project-card"
                 >
-                  {project.image ? (
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="project-card__img"
-                      style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="project-card__placeholder">
-                      <FaUsers className="project-card__placeholder-icon" />
-                      <span className="project-card__placeholder-title">{project.title}</span>
-                      <span className="project-card__placeholder-sub">
-                        Online Multiplayer Co-op
-                      </span>
-                    </div>
-                  )}
-
-                  {project.badge && (
-                    <span className="project-card__badge">{project.badge}</span>
-                  )}
-
-                  <div className="project-card__media-overlay" />
-                </div>
-
-                <div className="project-card__body">
-                  <div className="project-card__info">
-                    <h3 className="project-card__title">{project.title}</h3>
-                    <p className="project-card__subtitle">{project.subtitle}</p>
-                  </div>
-
-                  <div className="project-card__footer">
-                    <div className="project-card__links">
-                      {project.link ? (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-card__link-primary"
-                        >
-                          <span>{project.ctaText}</span>
-                          <HiArrowRight />
-                        </a>
-                      ) : (
-                        <span className="project-card__link-disabled">
-                          {project.ctaText}
+                  <div
+                    className="project-card__media"
+                    onClick={() => openLightbox(project, slideIndex)}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Zoom ${project.title} screenshot`}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') openLightbox(project, slideIndex)
+                    }}
+                  >
+                    {currentImg ? (
+                      <img
+                        src={currentImg}
+                        alt={`${project.title} gameplay screenshot ${slideIndex + 1}`}
+                        className="project-card__img"
+                        style={
+                          project.imagePosition ? { objectPosition: project.imagePosition } : undefined
+                        }
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="project-card__placeholder">
+                        <FaUsers className="project-card__placeholder-icon" />
+                        <span className="project-card__placeholder-title">{project.title}</span>
+                        <span className="project-card__placeholder-sub">
+                          Online Multiplayer Co-op
                         </span>
-                      )}
+                      </div>
+                    )}
 
-                      {project.secondaryLink && (
-                        <a
-                          href={project.secondaryLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="project-card__link-icon"
-                          title={project.secondaryLabel}
-                          aria-label={`${project.title} ${project.secondaryLabel}`}
+                    {project.badge && (
+                      <span
+                        className={`project-card__badge ${
+                          project.badgeType ? `project-card__badge--${project.badgeType}` : ''
+                        }`}
+                      >
+                        {project.badge}
+                      </span>
+                    )}
+
+                    {currentImg && (
+                      <span className="project-card__zoom-hint" aria-hidden="true">
+                        <HiZoomIn />
+                      </span>
+                    )}
+
+                    {gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          className="project-card__nav project-card__nav--prev"
+                          onClick={(e) => stepCardSlide(e, project, -1)}
+                          aria-label="Previous screenshot"
                         >
-                          {project.secondaryIcon}
-                        </a>
+                          <HiChevronLeft />
+                        </button>
+                        <button
+                          type="button"
+                          className="project-card__nav project-card__nav--next"
+                          onClick={(e) => stepCardSlide(e, project, 1)}
+                          aria-label="Next screenshot"
+                        >
+                          <HiChevronRight />
+                        </button>
+                        <div className="project-card__dots">
+                          {gallery.map((_, dotIdx) => (
+                            <button
+                              key={dotIdx}
+                              type="button"
+                              className={`project-card__dot ${
+                                dotIdx === slideIndex ? 'project-card__dot--active' : ''
+                              }`}
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                setCardSlides((prev) => ({ ...prev, [project.title]: dotIdx }))
+                              }}
+                              aria-label={`View screenshot ${dotIdx + 1}`}
+                            />
+                          ))}
+                        </div>
+                      </>
+                    )}
+
+                    <div className="project-card__media-overlay" />
+                  </div>
+
+                  <div className="project-card__body">
+                    <div className="project-card__info">
+                      <h3 className="project-card__title">{project.title}</h3>
+                      <p className="project-card__subtitle">{project.subtitle}</p>
+                      {project.shortDesc && (
+                        <p className="project-card__short-desc">{project.shortDesc}</p>
                       )}
                     </div>
 
-                    <button
-                      type="button"
-                      className="project-card__link-secondary"
-                      onClick={() => openModal(project)}
-                    >
-                      TECH BREAKDOWN
-                    </button>
+                    <div className="project-card__footer">
+                      <div className="project-card__links">
+                        {project.link ? (
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-card__link-primary"
+                          >
+                            <span>{project.ctaText}</span>
+                            <HiArrowRight />
+                          </a>
+                        ) : (
+                          <span className="project-card__link-disabled">
+                            {project.ctaText}
+                          </span>
+                        )}
+
+                        {project.secondaryLink && (
+                          <a
+                            href={project.secondaryLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-card__link-icon"
+                            title={project.secondaryLabel}
+                            aria-label={`${project.title} ${project.secondaryLabel}`}
+                          >
+                            {project.secondaryIcon}
+                          </a>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        className="project-card__link-secondary"
+                        onClick={() => openModal(project, slideIndex)}
+                      >
+                        TECH BREAKDOWN
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              )
+            })}
           </AnimatePresence>
         </div>
       </div>
@@ -346,8 +593,18 @@ const Projects = () => {
               </button>
 
               {activeImage ? (
-                <div className="project-modal__media">
+                <div
+                  className="project-modal__media project-modal__media--zoomable"
+                  onClick={() => {
+                    const imgs = getGallery(selectedProject)
+                    const idx = Math.max(0, imgs.indexOf(activeImage))
+                    openLightbox(selectedProject, idx)
+                  }}
+                >
                   <img src={activeImage} alt={selectedProject.title} />
+                  <span className="project-card__zoom-hint" aria-hidden="true">
+                    <HiZoomIn />
+                  </span>
                   <div className="project-modal__media-fade" />
                 </div>
               ) : (
@@ -443,6 +700,105 @@ const Projects = () => {
                 </div>
               </div>
             </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Lightbox Image Preview */}
+      <AnimatePresence>
+        {lightbox && (
+          <motion.div
+            className="lightbox__backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeLightbox}
+          >
+            <div className="lightbox__topbar" onClick={(e) => e.stopPropagation()}>
+              <div className="lightbox__info">
+                <span className="lightbox__title">{lightbox.title}</span>
+                <span className="lightbox__counter">
+                  {lightbox.index + 1} / {lightbox.images.length}
+                </span>
+              </div>
+
+              <div className="lightbox__controls">
+                <button
+                  type="button"
+                  className="lightbox__btn"
+                  onClick={() => setIsZoomed((z) => !z)}
+                  aria-label={isZoomed ? 'Zoom out' : 'Zoom in'}
+                  title={isZoomed ? 'Zoom out' : 'Zoom in'}
+                >
+                  {isZoomed ? <HiZoomOut /> : <HiZoomIn />}
+                </button>
+                <button
+                  type="button"
+                  className="lightbox__btn"
+                  onClick={closeLightbox}
+                  aria-label="Close preview"
+                  title="Close"
+                >
+                  <HiX />
+                </button>
+              </div>
+            </div>
+
+            <div className="lightbox__stage" onClick={(e) => e.stopPropagation()}>
+              {lightbox.images.length > 1 && (
+                <button
+                  type="button"
+                  className="lightbox__nav lightbox__nav--prev"
+                  onClick={() => stepLightbox(-1)}
+                  aria-label="Previous image"
+                >
+                  <HiChevronLeft />
+                </button>
+              )}
+
+              <motion.img
+                key={lightbox.images[lightbox.index]}
+                src={lightbox.images[lightbox.index]}
+                alt={`${lightbox.title} screenshot ${lightbox.index + 1}`}
+                className={`lightbox__img ${isZoomed ? 'lightbox__img--zoomed' : ''}`}
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setIsZoomed((z) => !z)}
+              />
+
+              {lightbox.images.length > 1 && (
+                <button
+                  type="button"
+                  className="lightbox__nav lightbox__nav--next"
+                  onClick={() => stepLightbox(1)}
+                  aria-label="Next image"
+                >
+                  <HiChevronRight />
+                </button>
+              )}
+            </div>
+
+            {lightbox.images.length > 1 && (
+              <div className="lightbox__thumbs" onClick={(e) => e.stopPropagation()}>
+                {lightbox.images.map((imgUrl, idx) => (
+                  <button
+                    key={imgUrl}
+                    type="button"
+                    className={`lightbox__thumb ${
+                      idx === lightbox.index ? 'lightbox__thumb--active' : ''
+                    }`}
+                    onClick={() => {
+                      setIsZoomed(false)
+                      setLightbox((prev) => ({ ...prev, index: idx }))
+                    }}
+                  >
+                    <img src={imgUrl} alt="" />
+                  </button>
+                ))}
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
