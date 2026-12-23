@@ -177,7 +177,11 @@ const projects = [
     badge: '2D PvP',
     badgeType: '2d',
     image: '/images/wave-warfare.jpg',
-    gallery: ['/images/wave-warfare.jpg'],
+    gallery: [
+      '/images/wave-warfare.jpg',
+      '/images/wave-warfare-2.jpg',
+      '/images/wave-warfare-3.jpg',
+    ],
     shortDesc:
       'A 2D sea-based PvP fighting game where two players battle on the water to eliminate their opponent first.',
     description:
@@ -198,7 +202,11 @@ const projects = [
     badge: '2D PvP',
     badgeType: '2d',
     image: '/images/head-ball.jpg',
-    gallery: ['/images/head-ball.jpg'],
+    gallery: [
+      '/images/head-ball.jpg',
+      '/images/head-ball-2.jpg',
+      '/images/head-ball-3.jpg',
+    ],
     shortDesc:
       'A competitive 2D multiplayer sports game blending volleyball-inspired gameplay with fast head-to-head action.',
     description:
@@ -240,7 +248,11 @@ const projects = [
     badge: '3D Shooter',
     badgeType: '3d',
     image: '/images/3d-sniper.jpg',
-    gallery: ['/images/3d-sniper.jpg'],
+    gallery: [
+      '/images/3d-sniper.jpg',
+      '/images/3d-sniper-2.jpg',
+      '/images/3d-sniper-3.jpg',
+    ],
     shortDesc:
       'A 3D sniper shooting game focused on precision, aim, and eliminating enemy targets across the battlefield.',
     description:
@@ -261,7 +273,11 @@ const projects = [
     badge: '3D Archery',
     badgeType: '3d',
     image: '/images/targetry.jpg',
-    gallery: ['/images/targetry.jpg'],
+    gallery: [
+      '/images/targetry.jpg',
+      '/images/targetry-2.jpg',
+      '/images/targetry-3.jpg',
+    ],
     shortDesc:
       'A 3D archery game where players aim for the bullseye and compete on precision, wind reading, and shooting skill.',
     description:
@@ -282,7 +298,11 @@ const projects = [
     badge: '3D PvP',
     badgeType: '3d',
     image: '/images/highway-rivals.jpg',
-    gallery: ['/images/highway-rivals.jpg'],
+    gallery: [
+      '/images/highway-rivals.jpg',
+      '/images/highway-rivals-2.jpg',
+      '/images/highway-rivals-3.jpg',
+    ],
     shortDesc:
       'A 3D first-person racing game where two players overtake rivals at high speed to reach the finish line first.',
     description:
